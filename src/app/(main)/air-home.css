@@ -1,0 +1,329 @@
+/* ─── Scoped air.inc-inspired Design System for Main Landing Page (/) ─── */
+/* Completely isolated under .air-home so /projects/[slug] and /tree stay untouched */
+
+.air-home {
+  --air-white: #ffffff;
+  --air-black: #1b1b1b;
+  --air-black-void: #000000;
+  --air-haze: #f5f5f5;
+  --air-sky: #1095ed;
+  --air-altitude: #0563e9;
+  --air-accent: #4c96f7;
+  --air-aurora: #e5aad8;
+  --air-purple: #8b53d0;
+  --air-teal: #257d64;
+  --air-canopy: #b2d08d;
+  --air-glass: rgba(255, 255, 255, 0.045);
+  --air-glass-hover: rgba(255, 255, 255, 0.085);
+  --air-border-subtle: rgba(255, 255, 255, 0.12);
+  --air-border-active: rgba(255, 255, 255, 0.34);
+  --air-text-dim: rgba(255, 255, 255, 0.68);
+  --air-text-muted: rgba(255, 255, 255, 0.5);
+  --air-page-width: 1600px;
+  --air-content-width: 1150px;
+  --air-header-height: 72px;
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--air-white);
+  font-family: var(--font-air-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #13396a;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Restore crisp native pointer inside .air-home (overriding legacy globals.css) */
+@media (pointer: fine) {
+  .air-home,
+  .air-home * {
+    cursor: auto !important;
+  }
+  .air-home a,
+  .air-home a *,
+  .air-home button,
+  .air-home button *,
+  .air-home select,
+  .air-home [role='button'],
+  .air-home [role='tab'] {
+    cursor: pointer !important;
+  }
+  .air-home input,
+  .air-home textarea {
+    cursor: text !important;
+  }
+}
+
+/* Time-of-Day backdrop tokens */
+.air-home[data-sky='night'] {
+  --air-sky-top: #091d3a;
+  --air-sky-mid: #13396a;
+  --air-sky-low: #1d4e89;
+  --air-sky-horizon: #264873;
+  --air-card-tint: rgba(12, 31, 61, 0.36);
+}
+
+.air-home[data-sky='sunrise'] {
+  --air-sky-top: #2f4b7c;
+  --air-sky-mid: #6e6c9c;
+  --air-sky-low: #c98686;
+  --air-sky-horizon: #e6b394;
+  --air-card-tint: rgba(34, 38, 66, 0.28);
+}
+
+.air-home[data-sky='day'] {
+  --air-sky-top: #0b5ec9;
+  --air-sky-mid: #1d86e3;
+  --air-sky-low: #4ba9f2;
+  --air-sky-horizon: #7cc4fa;
+  --air-card-tint: rgba(8, 52, 114, 0.22);
+}
+
+.air-home[data-sky='sunset'] {
+  --air-sky-top: #1d2754;
+  --air-sky-mid: #5b3a70;
+  --air-sky-low: #b85c63;
+  --air-sky-horizon: #df8a57;
+  --air-card-tint: rgba(30, 22, 54, 0.32);
+}
+
+/* ─── 3-Voice Typography System ─── */
+.air-compressed {
+  font-family: var(--font-air-compressed), 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.air-tnt {
+  font-family: var(--font-air-sans), 'DM Sans', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.air-cursive {
+  font-family: var(--font-air-italic), 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.air-body {
+  font-family: var(--font-air-sans), 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* ─── Layout Container ─── */
+.air-container {
+  width: 100%;
+  max-width: var(--air-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 40px);
+  padding-right: clamp(20px, 4vw, 40px);
+}
+
+.air-wide-container {
+  width: 100%;
+  max-width: var(--air-page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 3.5vw, 48px);
+  padding-right: clamp(20px, 3.5vw, 48px);
+}
+
+/* ─── air.inc Crisp 8px Radius Buttons ─── */
+.air-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #1b1b1b;
+  font-family: var(--font-air-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.air-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.air-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.air-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: var(--font-air-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.air-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.air-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* ─── Ultra-Translucent Glass Bento Card + Hairline Sheen ─── */
+.air-glass-card {
+  position: relative;
+  border-radius: 12px;
+  background: var(--air-glass);
+  border: 1px solid var(--air-border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.air-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0.02) 65%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+}
+
+.air-glass-card:hover {
+  background: var(--air-glass-hover);
+  border-color: var(--air-border-active);
+}
+
+.air-glass-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── Edge-Masked Infinite Horizontal Marquee ─── */
+.air-marquee-mask {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.air-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: airMarqueeLeft 36s linear infinite;
+  will-change: transform;
+}
+
+.air-marquee-row.air-marquee-reverse {
+  animation-name: airMarqueeRight;
+  animation-duration: 42s;
+}
+
+.air-marquee-mask:hover .air-marquee-row {
+  animation-play-state: paused;
+}
+
+@keyframes airMarqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes airMarqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Soft Cloud Drift Animation (CSS fallback + ambient depth layer) ─── */
+@keyframes airCloudDrift {
+  0% { transform: translate3d(-4%, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-4%, 0, 0) scale(1); }
+}
+
+.air-cloud-layer {
+  animation: airCloudDrift 26s ease-in-out infinite;
+}
+
+.air-cloud-layer-slow {
+  animation: airCloudDrift 38s ease-in-out infinite reverse;
+}
+
+/* ─── Solid White Form Inputs ─── */
+.air-input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(27, 27, 27, 0.08);
+  background: #f5f5f5;
+  color: #1b1b1b;
+  font-family: var(--font-air-sans), sans-serif;
+  font-size: 15px;
+  padding: 13px 15px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.air-input::placeholder {
+  color: rgba(27, 27, 27, 0.44);
+}
+
+.air-input:focus {
+  background: #ffffff;
+  border-color: #1095ed;
+  box-shadow: 0 0 0 3px rgba(16, 149, 237, 0.14);
+}
+
+/* ─── Focus rings ─── */
+.air-home a:focus-visible,
+.air-home button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-marquee-row,
+  .air-cloud-layer,
+  .air-cloud-layer-slow {
+    animation: none !important;
+  }
+}

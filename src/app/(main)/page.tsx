@@ -1,50 +1,50 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
+import './air-home.css';
 
-import LoadingScreen from '@/components/ui/LoadingScreen';
-import CustomCursor from '@/components/ui/CustomCursor';
-import ScrollProgress from '@/components/ui/ScrollProgress';
-import Navbar from '@/components/ui/Navbar';
+import type { SkyMode } from '@/components/air/types';
+import AirNavbar from '@/components/air/AirNavbar';
+import AirTimeSwitcher from '@/components/air/AirTimeSwitcher';
+import AirAnnouncementBar from '@/components/air/AirAnnouncementBar';
+import AirHero from '@/components/air/AirHero';
+import AirPillars from '@/components/air/AirPillars';
+import AirMarquee from '@/components/air/AirMarquee';
+import AirShowcase from '@/components/air/AirShowcase';
+import AirSupersizeStatement from '@/components/air/AirSupersizeStatement';
+import AirProjectsBento from '@/components/air/AirProjectsBento';
+import AirVenturesBanner from '@/components/air/AirVenturesBanner';
+import AirTechStack from '@/components/air/AirTechStack';
+import AirStoryTriptych from '@/components/air/AirStoryTriptych';
+import AirContactForm from '@/components/air/AirContactForm';
+import AirFooter from '@/components/air/AirFooter';
 
-import Hero from '@/components/sections/Hero';
-import MarqueeStrip from '@/components/sections/MarqueeStrip';
-import ValueProp from '@/components/sections/ValueProp';
-import Features from '@/components/sections/Features';
-import About from '@/components/sections/About';
-import Achievements from '@/components/sections/Achievements';
-import Companies from '@/components/sections/Companies';
-import Projects from '@/components/sections/Projects';
-import Skills from '@/components/sections/Skills';
-import Timeline from '@/components/sections/Timeline';
-import Testimonial from '@/components/sections/Testimonial';
-import Contact from '@/components/sections/Contact';
-import Footer from '@/components/sections/Footer';
+const AirSkyCanvas = dynamic(() => import('@/components/air/AirSkyCanvas'), { ssr: false });
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
+  const [skyMode, setSkyMode] = useState<SkyMode>('night');
 
   return (
-    <>
-      {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar />
-      <main style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.4s ease 0.1s' }}>
-        <Hero />
-        <MarqueeStrip />
-        <ValueProp />
-        <Features />
-        <About />
-        <Achievements />
-        <Companies />
-        <Projects />
-        <Skills />
-        <Timeline />
-        <Testimonial />
-        <Contact />
-        <Footer />
+    <div className="air-home" data-sky={skyMode}>
+      <AirSkyCanvas skyMode={skyMode} />
+      <AirNavbar />
+      <AirTimeSwitcher skyMode={skyMode} onChange={setSkyMode} />
+      <AirAnnouncementBar />
+
+      <main style={{ position: 'relative', zIndex: 10 }}>
+        <AirHero />
+        <AirPillars />
+        <AirMarquee />
+        <AirShowcase />
+        <AirSupersizeStatement />
+        <AirProjectsBento />
+        <AirVenturesBanner />
+        <AirTechStack />
+        <AirStoryTriptych />
+        <AirContactForm />
+        <AirFooter />
       </main>
-    </>
+    </div>
   );
 }

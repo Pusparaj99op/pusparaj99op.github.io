@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Inter, Space_Mono } from 'next/font/google';
+import {
+  Playfair_Display,
+  Inter,
+  Space_Mono,
+  Barlow_Condensed,
+  DM_Sans,
+  Instrument_Serif,
+} from 'next/font/google';
 import './globals.css';
 import SmoothScrollProvider from '@/components/ui/SmoothScrollProvider';
 
@@ -22,6 +29,28 @@ const spaceMono = Space_Mono({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-mono',
+  display: 'swap',
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  variable: '--font-air-compressed',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-air-sans',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-air-italic',
   display: 'swap',
 });
 
@@ -58,7 +87,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${spaceMono.variable}`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${inter.variable} ${spaceMono.variable} ${barlowCondensed.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#060606" />
