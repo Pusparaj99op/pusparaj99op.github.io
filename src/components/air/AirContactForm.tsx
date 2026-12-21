@@ -16,22 +16,22 @@ export default function AirContactForm() {
   const handleCopy = () => {
     navigator.clipboard?.writeText(EMAIL).then(() => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setTimeout(() => setCopied(false), 2400);
     });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    const mailtoSubject = encodeURIComponent(`[Portfolio] ${topic} — ${name || 'New Inquiry'}`);
+    const mailtoSubject = encodeURIComponent(`[Inquiry] ${topic} — ${name || 'New Brief'}`);
     const mailtoBody = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
     );
     window.location.href = `mailto:${EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
     setTimeout(() => {
       setStatus('sent');
-      setTimeout(() => setStatus('idle'), 3000);
-    }, 500);
+      setTimeout(() => setStatus('idle'), 3500);
+    }, 450);
   };
 
   return (
@@ -43,7 +43,7 @@ export default function AirContactForm() {
       }}
     >
       <div className="air-container">
-        <div style={{ textAlign: 'center', maxWidth: 660, margin: '0 auto 44px' }}>
+        <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 44px' }}>
           <h2
             className="air-tnt"
             style={{
@@ -52,26 +52,27 @@ export default function AirContactForm() {
               margin: '0 0 14px',
             }}
           >
-            Give your next idea
+            Scope your next{' '}
             <br />
-            space to{' '}
+            systematic{' '}
             <span className="air-cursive" style={{ fontSize: '1.14em' }}>
-              breathe.
+              edge.
             </span>
           </h2>
           <p className="air-body" style={{ fontSize: 16, color: 'var(--air-text-dim)', margin: 0 }}>
-            Nagpur, India · Meydan Freezone, Dubai · Usually responds within 24 hours.
+            Nagpur, India · Meydan Freezone, Dubai · Typically responds within 24 hours.
           </p>
         </div>
 
-        {/* High-Contrast Solid White Floating Form Card (signature air.inc #Book a Demo card) */}
+        {/* High-Contrast Solid White Floating Brief Card */}
         <div
+          className="air-light-surface"
           style={{
             maxWidth: 740,
             margin: '0 auto',
             borderRadius: 12,
             background: '#ffffff',
-            color: '#1b1b1b',
+            color: '#14161a',
             padding: 'clamp(28px, 5vw, 56px)',
             boxShadow: '0 28px 80px rgba(6, 18, 42, 0.34)',
           }}
@@ -81,7 +82,7 @@ export default function AirContactForm() {
               <div>
                 <label
                   htmlFor="air-name"
-                  style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                  style={{ display: 'block', fontSize: 13.5, fontWeight: 600, marginBottom: 6, color: '#14161a' }}
                 >
                   Your name
                 </label>
@@ -89,9 +90,10 @@ export default function AirContactForm() {
                   id="air-name"
                   type="text"
                   required
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Mercer"
+                  placeholder="Aarav Sharma"
                   className="air-input"
                 />
               </div>
@@ -99,7 +101,7 @@ export default function AirContactForm() {
               <div>
                 <label
                   htmlFor="air-email"
-                  style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                  style={{ display: 'block', fontSize: 13.5, fontWeight: 600, marginBottom: 6, color: '#14161a' }}
                 >
                   Email address
                 </label>
@@ -107,9 +109,10 @@ export default function AirContactForm() {
                   id="air-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@company.com"
+                  placeholder="aarav@fund.com"
                   className="air-input"
                 />
               </div>
@@ -118,9 +121,9 @@ export default function AirContactForm() {
             <div>
               <label
                 htmlFor="air-topic"
-                style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                style={{ display: 'block', fontSize: 13.5, fontWeight: 600, marginBottom: 6, color: '#14161a' }}
               >
-                What are we building?
+                Engagement type
               </label>
               <select
                 id="air-topic"
@@ -131,14 +134,15 @@ export default function AirContactForm() {
                 <option value="Algorithmic Trading System">Algorithmic Trading System</option>
                 <option value="Full-Stack Web Product">Full-Stack Web Product</option>
                 <option value="Quant Research / Advisory">Quant Research / Advisory</option>
-                <option value="Venture / Partnership">Venture / Partnership</option>
+                <option value="Venture / AMC Partnership">Venture / AMC Partnership</option>
+                <option value="Engineering Role / Recruiting">Engineering Role / Recruiting</option>
               </select>
             </div>
 
             <div>
               <label
                 htmlFor="air-message"
-                style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                style={{ display: 'block', fontSize: 13.5, fontWeight: 600, marginBottom: 6, color: '#14161a' }}
               >
                 Project brief
               </label>
@@ -148,7 +152,7 @@ export default function AirContactForm() {
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me about the system, timeline, or problem you want to solve..."
+                placeholder="Share the system architecture, market, timeline, or problem you want to solve..."
                 className="air-input"
                 style={{ resize: 'vertical' }}
               />
@@ -159,13 +163,13 @@ export default function AirContactForm() {
               style={{
                 marginTop: 6,
                 width: '100%',
-                height: 48,
+                minHeight: 48,
                 borderRadius: 8,
                 border: 'none',
-                background: '#1b1b1b',
+                background: '#14161a',
                 color: '#ffffff',
                 fontSize: 15,
-                fontWeight: 500,
+                fontWeight: 600,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -173,13 +177,18 @@ export default function AirContactForm() {
                 transition: 'opacity 0.2s ease',
               }}
             >
-              <Send size={15} />
+              <Send size={15} aria-hidden="true" />
               {status === 'sent'
                 ? 'Opening email client...'
                 : status === 'sending'
-                  ? 'Preparing message...'
-                  : 'Send message'}
+                  ? 'Preparing brief...'
+                  : 'Send project brief'}
             </button>
+
+            <div aria-live="polite" className="sr-only">
+              {status === 'sent' ? 'Email client opened with your project brief.' : ''}
+              {copied ? 'Email address copied to clipboard.' : ''}
+            </div>
           </form>
 
           {/* Direct Email Copy Row */}
@@ -187,21 +196,21 @@ export default function AirContactForm() {
             style={{
               marginTop: 24,
               paddingTop: 20,
-              borderTop: '1px solid rgba(27, 27, 27, 0.08)',
+              borderTop: '1px solid rgba(20, 22, 26, 0.12)',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 12,
               fontSize: 13.5,
-              color: 'rgba(27, 27, 27, 0.65)',
+              color: '#4a505c',
             }}
           >
             <span>
               Prefer direct email?{' '}
               <a
                 href={`mailto:${EMAIL}`}
-                style={{ color: '#1b1b1b', fontWeight: 500, textDecoration: 'underline' }}
+                style={{ color: '#0a4ca8', fontWeight: 600, textDecoration: 'underline' }}
               >
                 {EMAIL}
               </a>
@@ -214,16 +223,17 @@ export default function AirContactForm() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                padding: '6px 12px',
+                minHeight: 38,
+                padding: '6px 14px',
                 borderRadius: 6,
-                border: '1px solid rgba(27, 27, 27, 0.14)',
-                background: '#f5f5f5',
-                color: '#1b1b1b',
-                fontSize: 12.5,
-                fontWeight: 500,
+                border: '1px solid rgba(20, 22, 26, 0.18)',
+                background: '#f4f6f9',
+                color: '#14161a',
+                fontSize: 13,
+                fontWeight: 600,
               }}
             >
-              {copied ? <Check size={14} color="#1095ed" /> : <Copy size={14} />}
+              {copied ? <Check size={14} color="#0a4ca8" /> : <Copy size={14} />}
               {copied ? 'Copied' : 'Copy email'}
             </button>
           </div>

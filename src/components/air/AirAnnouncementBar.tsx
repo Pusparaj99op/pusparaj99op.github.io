@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
 
 export default function AirAnnouncementBar() {
@@ -10,63 +11,66 @@ export default function AirAnnouncementBar() {
 
   return (
     <div
+      role="region"
+      aria-label="Ventures update"
       style={{
         position: 'fixed',
         bottom: 0,
         left: 0,
         right: 0,
         zIndex: 65,
-        background: '#1095ed',
+        background: 'rgba(7, 20, 42, 0.95)',
+        borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
         color: '#ffffff',
-        padding: '10px 44px 10px 16px',
+        padding: '10px 52px 10px 16px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         gap: 12,
         fontSize: 13.5,
         fontWeight: 500,
-        boxShadow: '0 -6px 24px rgba(5, 24, 58, 0.25)',
+        boxShadow: '0 -8px 28px rgba(5, 16, 36, 0.38)',
       }}
     >
-      <span className="truncate">
-        Building autonomous derivatives engines at Zorvain Street &amp; BlackObsidian (AMC) · Nagpur &amp; Dubai
+      <span className="truncate" style={{ color: 'rgba(255, 255, 255, 0.92)' }}>
+        Operating Zorvain Street &amp; BlackObsidian (AMC) · Nagpur &amp; Dubai
       </span>
-      <a
-        href="#contact"
-        onClick={(e) => {
-          e.preventDefault();
-          document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-        }}
+      <Link
+        href="/ventures/"
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 4,
-          color: '#ffffff',
+          color: '#7cc4fa',
           textDecoration: 'underline',
           textUnderlineOffset: 3,
           whiteSpace: 'nowrap',
           fontWeight: 600,
         }}
       >
-        Start a project <ArrowRight size={14} />
-      </a>
+        Explore ventures <ArrowRight size={14} />
+      </Link>
       <button
         type="button"
         aria-label="Dismiss announcement"
         onClick={() => setDismissed(true)}
         style={{
           position: 'absolute',
-          right: 14,
+          right: 8,
+          width: 36,
+          height: 36,
+          borderRadius: 8,
           background: 'transparent',
           border: 'none',
-          color: 'rgba(255, 255, 255, 0.85)',
+          color: 'rgba(255, 255, 255, 0.88)',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: 4,
         }}
       >
-        <X size={15} />
+        <X size={16} />
       </button>
     </div>
   );

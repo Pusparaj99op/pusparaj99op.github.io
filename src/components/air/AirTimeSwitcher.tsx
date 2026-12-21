@@ -16,9 +16,21 @@ const MODES: { id: SkyMode; label: string; icon: typeof Sun }[] = [
 ];
 
 export default function AirTimeSwitcher({ skyMode, onChange }: AirTimeSwitcherProps) {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = MODES[(idx + 1) % MODES.length];
+      onChange(next.id);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = MODES[(idx - 1 + MODES.length) % MODES.length];
+      onChange(prev.id);
+    }
+  };
+
   return (
     <div
-      role="tablist"
+      role="radiogroup"
       aria-label="Atmosphere time of day"
       style={{
         position: 'fixed',
@@ -30,39 +42,41 @@ export default function AirTimeSwitcher({ skyMode, onChange }: AirTimeSwitcherPr
         gap: 4,
         padding: 4,
         borderRadius: 12,
-        background: 'rgba(9, 25, 52, 0.56)',
-        border: '1px solid rgba(255, 255, 255, 0.22)',
+        background: 'rgba(7, 20, 42, 0.72)',
+        border: '1px solid rgba(255, 255, 255, 0.24)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
-        boxShadow: '0 8px 28px rgba(6, 18, 42, 0.28)',
+        boxShadow: '0 8px 28px rgba(6, 18, 42, 0.32)',
       }}
-      className="hidden md:flex"
+      className="air-time-switcher"
     >
-      {MODES.map(({ id, label, icon: Icon }) => {
+      {MODES.map(({ id, label, icon: Icon }, idx) => {
         const active = skyMode === id;
         return (
           <button
             key={id}
             type="button"
-            role="tab"
-            aria-selected={active}
+            role="radio"
+            aria-checked={active}
             aria-label={`Switch sky to ${label}`}
-            title={label}
+            title={`Sky: ${label}`}
+            tabIndex={active ? 0 : -1}
             onClick={() => onChange(id)}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
             style={{
-              width: 34,
-              height: 34,
+              width: 36,
+              height: 36,
               borderRadius: 8,
               border: 'none',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               background: active ? '#ffffff' : 'transparent',
-              color: active ? '#1b1b1b' : 'rgba(255, 255, 255, 0.78)',
+              color: active ? '#14161a' : 'rgba(255, 255, 255, 0.86)',
               transition: 'background-color 0.2s ease, color 0.2s ease, transform 0.2s ease',
             }}
           >
-            <Icon size={16} strokeWidth={1.8} />
+            <Icon size={16} strokeWidth={1.85} />
           </button>
         );
       })}

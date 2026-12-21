@@ -1,17 +1,62 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const LINES = ['CODE THAT', 'TRADES. SYSTEMS', 'THAT SCALE.'];
 
 export default function AirSupersizeStatement() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        const lines = gsap.utils.toArray<HTMLElement>('.statement-line', section);
+        lines.forEach((line, i) => {
+          const startX = i % 2 === 0 ? -7 : 7;
+          gsap.fromTo(
+            line,
+            { xPercent: startX, opacity: 0.25 },
+            {
+              xPercent: 0,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 88%',
+                end: 'center 48%',
+                scrub: 0.85,
+              },
+            },
+          );
+        });
+      }, section);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-label="Statement"
       style={{
         position: 'relative',
-        padding: '150px 0 160px',
+        padding: '136px 0 144px',
         textAlign: 'center',
+        overflow: 'hidden',
       }}
     >
       <div className="air-wide-container">
@@ -21,20 +66,17 @@ export default function AirSupersizeStatement() {
             fontSize: 'clamp(4.2rem, 13.5vw, 13.5rem)',
             color: '#ffffff',
             margin: 0,
-            textShadow: '0 24px 64px rgba(6, 18, 42, 0.26)',
+            textShadow: '0 20px 56px rgba(6, 18, 42, 0.3)',
           }}
         >
-          {LINES.map((line, i) => (
-            <motion.span
+          {LINES.map((line) => (
+            <span
               key={line}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.7, delay: i * 0.1, ease: [0.19, 1, 0.22, 1] }}
-              style={{ display: 'block' }}
+              className="statement-line"
+              style={{ display: 'block', willChange: 'transform, opacity' }}
             >
               {line}
-            </motion.span>
+            </span>
           ))}
         </h2>
       </div>

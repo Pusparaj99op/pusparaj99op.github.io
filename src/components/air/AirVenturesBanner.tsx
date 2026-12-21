@@ -1,14 +1,58 @@
 'use client';
 
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function AirVenturesBanner() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        tl.fromTo(
+          '.ventures-rule',
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.85, ease: 'power3.inOut' },
+        ).from(
+          '.ventures-item',
+          { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.65, ease: 'power3.out' },
+          '-=0.45',
+        );
+      }, section);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="ventures"
       style={{
         position: 'relative',
-        padding: '28px 0 84px',
+        padding: '28px 0 88px',
       }}
     >
       <div className="air-container">
@@ -17,30 +61,25 @@ export default function AirVenturesBanner() {
           style={{
             padding: 'clamp(28px, 4vw, 48px)',
             position: 'relative',
-            overflow: 'hidden',
           }}
         >
-          {/* Ambient aurora + sky radial glow (signature air.inc #Models orb) */}
+          {/* Quiet architectural hairline accent */}
           <div
             aria-hidden="true"
+            className="ventures-rule"
             style={{
               position: 'absolute',
-              right: '-6%',
-              top: '-35%',
-              width: 420,
-              height: 420,
-              borderRadius: '50%',
-              background:
-                'radial-gradient(circle, rgba(229, 170, 216, 0.36) 0%, rgba(16, 149, 237, 0.24) 45%, transparent 72%)',
-              filter: 'blur(36px)',
-              pointerEvents: 'none',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 2,
+              background: 'linear-gradient(90deg, #5ba4ff 0%, rgba(255, 255, 255, 0.2) 60%, transparent 100%)',
+              transformOrigin: 'left center',
             }}
           />
 
           <div
             style={{
-              position: 'relative',
-              zIndex: 1,
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -50,19 +89,18 @@ export default function AirVenturesBanner() {
           >
             <div style={{ maxWidth: 660 }}>
               <div
+                className="ventures-item air-mono"
                 style={{
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  color: '#e5aad8',
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: '#7cc4fa',
                   marginBottom: 10,
                 }}
               >
-                Founded Ventures
+                For Investors &amp; Venture Partners
               </div>
               <h2
-                className="air-tnt"
+                className="ventures-item air-tnt"
                 style={{
                   fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)',
                   color: '#ffffff',
@@ -71,32 +109,35 @@ export default function AirVenturesBanner() {
               >
                 Two ventures. One systematic{' '}
                 <span className="air-cursive" style={{ fontSize: '1.12em' }}>
-                  edge.
+                  edge
                 </span>
               </h2>
               <p
-                className="air-body"
+                className="ventures-item air-body"
                 style={{
                   fontSize: 16,
-                  color: 'rgba(255, 255, 255, 0.78)',
+                  color: 'rgba(255, 255, 255, 0.86)',
                   margin: 0,
                 }}
               >
                 <strong style={{ color: '#ffffff', fontWeight: 600 }}>Zorvain Street</strong> builds
                 autonomous trading systems for Nifty 50, XAUUSD, and crypto derivatives.{' '}
                 <strong style={{ color: '#ffffff', fontWeight: 600 }}>BlackObsidian (AMC)</strong>{' '}
-                focuses on systematic portfolio strategies and quantitative asset management.
+                focuses on systematic portfolio strategies and disciplined risk management.
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="ventures-item" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <Link href="/ventures/" prefetch={false} className="air-btn-primary">
+                Explore Ventures &amp; Thesis <ArrowRight size={15} strokeWidth={1.7} />
+              </Link>
               <a
                 href="https://zorvainsteet-com.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="air-btn-secondary"
               >
-                Visit Zorvain Street <ArrowUpRight size={15} />
+                Zorvain Street <ArrowUpRight size={15} strokeWidth={1.7} />
               </a>
             </div>
           </div>

@@ -1,144 +1,91 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { Icons } from '@/components/tree/icons';
-import { projects, getProjectCover, type Project } from '@/data/projects';
+import { projects, getProjectCover } from '@/data/projects';
 
-function ProjectBentoCard({
-  project,
-  spanClass,
-  compact = false,
-}: {
-  project: Project;
-  spanClass: string;
-  compact?: boolean;
-}) {
-  return (
-    <Link
-      href={`/projects/${project.slug}/`}
-      className={`air-glass-card group ${spanClass}`}
-      style={{
-        padding: compact ? 24 : 30,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        gap: 20,
-        textDecoration: 'none',
-        color: '#ffffff',
-        minHeight: compact ? 240 : 390,
-      }}
-    >
-      <div>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 12,
-            marginBottom: 14,
-          }}
-        >
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 500,
-              color: 'rgba(255, 255, 255, 0.72)',
-              padding: '4px 10px',
-              borderRadius: 999,
-              border: '1px solid rgba(255, 255, 255, 0.16)',
-            }}
-          >
-            {project.id} · {project.category}
-          </span>
-          <ArrowUpRight
-            size={18}
-            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            style={{ color: 'rgba(255, 255, 255, 0.75)' }}
-          />
-        </div>
-
-        <h3
-          className="air-tnt"
-          style={{
-            fontSize: compact ? '1.4rem' : '1.75rem',
-            color: '#ffffff',
-            margin: '0 0 8px',
-          }}
-        >
-          {project.title}
-        </h3>
-
-        <p
-          className="air-body"
-          style={{
-            fontSize: 14.5,
-            color: 'rgba(255, 255, 255, 0.7)',
-            margin: 0,
-            maxWidth: 480,
-          }}
-        >
-          {project.description}
-        </p>
-      </div>
-
-      {!compact && (
-        <div
-          style={{
-            borderRadius: 10,
-            overflow: 'hidden',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            background: 'rgba(7, 20, 42, 0.55)',
-            aspectRatio: '16 / 9',
-          }}
-        >
-          <img
-            src={getProjectCover(project)}
-            alt={project.title}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-            }}
-          />
-        </div>
-      )}
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        {project.stack.slice(0, 4).map((tech) => (
-          <span
-            key={tech}
-            style={{
-              fontSize: 12,
-              color: 'rgba(255, 255, 255, 0.75)',
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              padding: '4px 10px',
-              borderRadius: 6,
-            }}
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-    </Link>
-  );
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
 }
 
 export default function AirProjectsBento() {
-  const [p1, p2, p3, p4, p5, p6] = projects;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const previewCardRef = useRef<HTMLDivElement>(null);
+
+  const activeProject = projects[activeIndex] ?? projects[0];
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        const rows = gsap.utils.toArray<HTMLElement>('.work-index-row', section);
+        gsap.set(rows, { y: 24, autoAlpha: 0 });
+
+        ScrollTrigger.batch(rows, {
+          start: 'top 88%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.65,
+              stagger: 0.06,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,visibility',
+            }),
+        });
+      }, section);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const card = previewCardRef.current;
+    if (!card) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.fromTo(
+      card,
+      { opacity: 0.45, y: 8 },
+      { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform' },
+    );
+  }, [activeIndex]);
 
   return (
     <section
+      ref={sectionRef}
       id="work"
       style={{
         position: 'relative',
-        padding: '84px 0 96px',
+        padding: '88px 0 104px',
       }}
     >
       <div className="air-container">
-        <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 56px' }}>
+        {/* Section Heading */}
+        <div style={{ maxWidth: 680, marginBottom: 48 }}>
+          <div
+            className="air-mono"
+            style={{
+              fontSize: 12,
+              fontWeight: 500,
+              color: '#7cc4fa',
+              marginBottom: 12,
+            }}
+          >
+            01–06 · Selected Systems
+          </div>
           <h2
             className="air-tnt"
             style={{
@@ -149,90 +96,284 @@ export default function AirProjectsBento() {
           >
             Selected work engineered{' '}
             <span className="air-cursive" style={{ fontSize: '1.14em' }}>
-              at scale.
+              at scale
             </span>
           </h2>
           <p className="air-body" style={{ fontSize: 16.5, color: 'var(--air-text-dim)', margin: 0 }}>
-            Six flagship quantitative engines, research systems, and full-stack interfaces — click
-            any card to inspect the full case study.
+            Hover or focus any system to preview its architecture, or open the full technical case
+            study.
           </p>
         </div>
 
-        {/* Row 1: 60 / 40 asymmetric split (12-col grid -> 7 / 5) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-          {p1 && <ProjectBentoCard project={p1} spanClass="lg:col-span-7" />}
-          {p2 && <ProjectBentoCard project={p2} spanClass="lg:col-span-5" />}
-        </div>
+        {/* 2-Column Editorial Index + Sticky Preview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Numbered 01-06 Index List */}
+          <div className="lg:col-span-6 flex flex-col" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.14)' }}>
+            {projects.map((project, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}/`}
+                  prefetch={false}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onFocus={() => setActiveIndex(idx)}
+                  className="work-index-row group"
+                  style={{
+                    position: 'relative',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 12,
+                    padding: '20px 16px',
+                    textDecoration: 'none',
+                    color: '#ffffff',
+                    borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
+                    background: isActive ? 'rgba(8, 20, 40, 0.72)' : 'transparent',
+                    transition: 'background-color 0.22s ease',
+                  }}
+                >
+                  {/* Active left hairline indicator */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      top: 14,
+                      bottom: 14,
+                      width: 2,
+                      borderRadius: 2,
+                      background: isActive ? '#5ba4ff' : 'transparent',
+                      transition: 'background-color 0.22s ease',
+                    }}
+                  />
 
-        {/* Row 2: 40 / 60 asymmetric split (12-col grid -> 5 / 7) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-          {p4 && <ProjectBentoCard project={p4} spanClass="lg:col-span-5" />}
-          {p3 && <ProjectBentoCard project={p3} spanClass="lg:col-span-7" />}
-        </div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, minWidth: 0 }}>
+                      <span
+                        className="air-mono"
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: 600,
+                          color: isActive ? '#7cc4fa' : 'rgba(255, 255, 255, 0.56)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {project.id}
+                      </span>
+                      <h3
+                        className="air-tnt"
+                        style={{
+                          fontSize: 'clamp(1.2rem, 1.9vw, 1.5rem)',
+                          color: '#ffffff',
+                          margin: 0,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {project.title}
+                      </h3>
+                    </div>
 
-        {/* Row 3: 3 equal compact cards (CRYPTO, Open Terminal, 65+ Open-Source Repos) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {p5 && <ProjectBentoCard project={p5} spanClass="" compact />}
-          {p6 && <ProjectBentoCard project={p6} spanClass="" compact />}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                      <span
+                        className="air-mono hidden sm:inline"
+                        style={{
+                          fontSize: 11.5,
+                          color: 'rgba(255, 255, 255, 0.68)',
+                        }}
+                      >
+                        {project.category}
+                      </span>
+                      <ArrowUpRight
+                        size={17}
+                        strokeWidth={1.7}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        style={{ color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.62)' }}
+                      />
+                    </div>
+                  </div>
 
-          <a
-            href="https://github.com/Pusparaj99op"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="air-glass-card group"
-            style={{
-              padding: 24,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: 20,
-              textDecoration: 'none',
-              color: '#ffffff',
-              minHeight: 240,
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 14,
-                }}
-              >
+                  {/* Mobile inline cover preview so small screens also see the hyper-realistic artwork */}
+                  <div className="lg:hidden" style={{ marginTop: 4 }}>
+                    <div
+                      style={{
+                        borderRadius: 8,
+                        overflow: 'hidden',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        aspectRatio: '16 / 9',
+                        marginBottom: 10,
+                      }}
+                    >
+                      <img
+                        src={getProjectCover(project)}
+                        alt={project.title}
+                        loading="lazy"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
+                    </div>
+                    <p className="air-body" style={{ fontSize: 14, color: 'rgba(255, 255, 255, 0.8)', margin: 0 }}>
+                      {project.description}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+
+            {/* Open-Source Archive Row */}
+            <a
+              href="https://github.com/Pusparaj99op"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="work-index-row group"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 16,
+                padding: '20px 16px',
+                textDecoration: 'none',
+                color: '#ffffff',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <span
                   style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 10,
+                    width: 28,
+                    height: 28,
+                    borderRadius: 6,
                     background: 'rgba(255, 255, 255, 0.1)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  <Icons.github className="h-[18px] w-[18px]" />
+                  <Icons.github className="h-[15px] w-[15px]" />
                 </span>
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  style={{ color: 'rgba(255, 255, 255, 0.75)' }}
-                />
+                <div>
+                  <div className="air-tnt" style={{ fontSize: '1.15rem', color: '#ffffff' }}>
+                    65+ Open-Source Repositories
+                  </div>
+                  <div style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.72)' }}>
+                    Quant prototypes, options calculators, and web experiments on GitHub
+                  </div>
+                </div>
               </div>
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.7}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                style={{ color: 'rgba(255, 255, 255, 0.75)', flexShrink: 0 }}
+              />
+            </a>
+          </div>
 
-              <h3 className="air-tnt" style={{ fontSize: '1.4rem', margin: '0 0 8px' }}>
-                65+ Open-Source Repos
-              </h3>
-              <p className="air-body" style={{ fontSize: 14.5, color: 'rgba(255, 255, 255, 0.7)', margin: 0 }}>
-                Trading prototypes, options calculators, quantitative notebooks, and web
-                experiments published on GitHub.
-              </p>
+          {/* Right Column: Sticky Hyper-Realistic 16:9 Showcase Panel (Desktop) */}
+          <div className="hidden lg:block lg:col-span-6" style={{ position: 'sticky', top: 104 }}>
+            <div
+              ref={previewCardRef}
+              className="air-glass-card"
+              style={{
+                padding: 24,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 20,
+              }}
+            >
+              <Link
+                href={`/projects/${activeProject.slug}/`}
+                prefetch={false}
+                style={{
+                  display: 'block',
+                  borderRadius: 10,
+                  overflow: 'hidden',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  background: '#07142a',
+                  aspectRatio: '16 / 9',
+                }}
+              >
+                <img
+                  src={getProjectCover(activeProject)}
+                  alt={`${activeProject.title} showcase artwork`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                />
+              </Link>
+
+              <div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    marginBottom: 10,
+                  }}
+                >
+                  <span className="air-mono" style={{ fontSize: 12, color: '#7cc4fa', fontWeight: 600 }}>
+                    {activeProject.id} · {activeProject.category} · {activeProject.year}
+                  </span>
+                  <span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.72)' }}>
+                    {activeProject.role}
+                  </span>
+                </div>
+
+                <h3 className="air-tnt" style={{ fontSize: '1.75rem', color: '#ffffff', margin: '0 0 8px' }}>
+                  {activeProject.title}
+                </h3>
+
+                <p className="air-body" style={{ fontSize: 15, color: 'rgba(255, 255, 255, 0.84)', margin: '0 0 18px' }}>
+                  {activeProject.description}
+                </p>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    paddingTop: 16,
+                    borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+                  }}
+                >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {activeProject.stack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="air-mono"
+                        style={{
+                          fontSize: 11.5,
+                          color: 'rgba(255, 255, 255, 0.86)',
+                          background: 'rgba(255, 255, 255, 0.08)',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          padding: '4px 9px',
+                          borderRadius: 6,
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={`/projects/${activeProject.slug}/`}
+                    prefetch={false}
+                    className="air-btn-primary"
+                    style={{ minHeight: 38, padding: '0 16px', fontSize: 13.5 }}
+                  >
+                    Read case study <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+              </div>
             </div>
-
-            <span style={{ fontSize: 14, fontWeight: 500, color: '#ffffff' }}>
-              Explore @Pusparaj99op ↗
-            </span>
-          </a>
+          </div>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Pause, Play } from 'lucide-react';
 import { projects, getProjectCover } from '@/data/projects';
 
 const FEATURED_SLUGS = [
@@ -16,35 +16,61 @@ const FEATURED_PROJECTS = FEATURED_SLUGS.map(
   (slug) => projects.find((p) => p.slug === slug)!,
 ).filter(Boolean);
 
-const CYCLE_MS = 5500;
+const CYCLE_MS = 6000;
 
 export default function AirShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hoveredOrFocused, setHoveredOrFocused] = useState(false);
+
+  const isRunning = !paused && !hoveredOrFocused;
 
   useEffect(() => {
+    if (!isRunning) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % FEATURED_PROJECTS.length);
     }, CYCLE_MS);
     return () => clearInterval(timer);
-  }, []);
+  }, [isRunning]);
 
   const current = FEATURED_PROJECTS[activeIndex];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActiveIndex((idx + 1) % FEATURED_PROJECTS.length);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActiveIndex((idx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length);
+    }
+  };
 
   return (
     <section
       id="showcase"
+      onMouseEnter={() => setHoveredOrFocused(true)}
+      onMouseLeave={() => setHoveredOrFocused(false)}
+      onFocusCapture={() => setHoveredOrFocused(true)}
+      onBlurCapture={() => setHoveredOrFocused(false)}
       style={{
         position: 'relative',
         padding: '48px 0 96px',
       }}
     >
       <div className="air-container">
-        {/* Crisp Floating Product Showcase Island */}
+        {/* High-Contrast Floating Product Showcase Island */}
         <div
+          id={`showcase-panel-${current.slug}`}
+          role="tabpanel"
+          aria-labelledby={`showcase-tab-${current.slug}`}
+          className="air-light-surface"
           style={{
             borderRadius: 14,
             background: '#ffffff',
-            color: '#1b1b1b',
+            color: '#14161a',
             padding: 'clamp(22px, 3.2vw, 40px)',
             boxShadow: '0 28px 80px rgba(6, 18, 42, 0.34)',
             overflow: 'hidden',
@@ -56,7 +82,7 @@ export default function AirShowcase() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.28 }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               {/* Left: System Visual Preview */}
@@ -66,14 +92,14 @@ export default function AirShowcase() {
                     borderRadius: 10,
                     overflow: 'hidden',
                     background: '#0d1524',
-                    border: '1px solid rgba(27, 27, 27, 0.08)',
+                    border: '1px solid rgba(20, 22, 26, 0.1)',
                     aspectRatio: '16 / 10',
                     position: 'relative',
                   }}
                 >
                   <img
                     src={getProjectCover(current)}
-                    alt={`${current.title} preview`}
+                    alt={`${current.title} architecture preview`}
                     style={{
                       width: '100%',
                       height: '100%',
@@ -93,15 +119,15 @@ export default function AirShowcase() {
                       fontWeight: 600,
                       textTransform: 'uppercase',
                       letterSpacing: '0.06em',
-                      color: '#0563e9',
-                      background: 'rgba(16, 149, 237, 0.1)',
+                      color: '#0a4ca8',
+                      background: 'rgba(10, 76, 168, 0.1)',
                       padding: '5px 10px',
                       borderRadius: 6,
                     }}
                   >
                     {current.category} · {current.year}
                   </span>
-                  <span style={{ fontSize: 13, color: 'rgba(27, 27, 27, 0.55)' }}>
+                  <span style={{ fontSize: 13, color: '#4a505c' }}>
                     {current.role}
                   </span>
                 </div>
@@ -111,7 +137,7 @@ export default function AirShowcase() {
                     className="air-tnt"
                     style={{
                       fontSize: 'clamp(1.65rem, 2.5vw, 2.2rem)',
-                      color: '#1b1b1b',
+                      color: '#14161a',
                       margin: '0 0 10px',
                     }}
                   >
@@ -121,7 +147,7 @@ export default function AirShowcase() {
                     className="air-body"
                     style={{
                       fontSize: 15,
-                      color: 'rgba(27, 27, 27, 0.72)',
+                      color: '#3a404d',
                       margin: 0,
                     }}
                   >
@@ -138,13 +164,14 @@ export default function AirShowcase() {
                         alignItems: 'flex-start',
                         gap: 8,
                         fontSize: 14,
-                        color: 'rgba(27, 27, 27, 0.85)',
+                        color: '#22262e',
                       }}
                     >
                       <CheckCircle2
                         size={16}
-                        color="#1095ed"
+                        color="#0a4ca8"
                         style={{ flexShrink: 0, marginTop: 2 }}
+                        aria-hidden="true"
                       />
                       <span>{item}</span>
                     </li>
@@ -158,10 +185,10 @@ export default function AirShowcase() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 6,
-                      height: 40,
+                      minHeight: 44,
                       padding: '0 18px',
                       borderRadius: 8,
-                      background: '#1b1b1b',
+                      background: '#14161a',
                       color: '#ffffff',
                       fontSize: 14.5,
                       fontWeight: 500,
@@ -178,11 +205,11 @@ export default function AirShowcase() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 6,
-                      height: 40,
+                      minHeight: 44,
                       padding: '0 16px',
                       borderRadius: 8,
-                      background: '#f5f5f5',
-                      color: '#1b1b1b',
+                      background: '#eef1f6',
+                      color: '#14161a',
                       fontSize: 14.5,
                       fontWeight: 500,
                       textDecoration: 'none',
@@ -196,12 +223,15 @@ export default function AirShowcase() {
           </AnimatePresence>
         </div>
 
-        {/* 3-Tab Pill Switcher with Blue Auto-Progress Bar (signature air.inc motif) */}
+        {/* 3-Tab Pill Switcher + Pause Button */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'center',
+            alignItems: 'center',
+            gap: 10,
             marginTop: 24,
+            flexWrap: 'wrap',
           }}
         >
           <div
@@ -214,8 +244,8 @@ export default function AirShowcase() {
               gap: 6,
               padding: 6,
               borderRadius: 12,
-              background: 'rgba(9, 25, 52, 0.45)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
+              background: 'rgba(7, 20, 42, 0.62)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
             }}
@@ -225,25 +255,33 @@ export default function AirShowcase() {
               return (
                 <button
                   key={project.slug}
+                  id={`showcase-tab-${project.slug}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveIndex(idx)}
+                  aria-controls={`showcase-panel-${project.slug}`}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    setPaused(true);
+                  }}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   style={{
                     position: 'relative',
                     overflow: 'hidden',
+                    minHeight: 42,
                     padding: '10px 18px',
                     borderRadius: 8,
                     border: 'none',
                     background: active ? '#ffffff' : 'transparent',
-                    color: active ? '#1b1b1b' : 'rgba(255, 255, 255, 0.8)',
+                    color: active ? '#14161a' : 'rgba(255, 255, 255, 0.9)',
                     fontSize: 14,
                     fontWeight: 500,
                     transition: 'background-color 0.25s ease, color 0.25s ease',
                   }}
                 >
                   <span>{project.title}</span>
-                  {active && (
+                  {active && isRunning && (
                     <motion.span
                       key={`bar-${activeIndex}`}
                       initial={{ scaleX: 0 }}
@@ -255,7 +293,7 @@ export default function AirShowcase() {
                         right: 0,
                         bottom: 0,
                         height: 3,
-                        background: '#1095ed',
+                        background: '#0a4ca8',
                         transformOrigin: 'left center',
                       }}
                     />
@@ -264,6 +302,28 @@ export default function AirShowcase() {
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Resume showcase rotation' : 'Pause showcase rotation'}
+            aria-pressed={paused}
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 10,
+              background: 'rgba(7, 20, 42, 0.62)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: '#ffffff',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backdropFilter: 'blur(14px)',
+              WebkitBackdropFilter: 'blur(14px)',
+            }}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
         </div>
       </div>
     </section>

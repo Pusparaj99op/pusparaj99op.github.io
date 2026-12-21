@@ -1,7 +1,8 @@
 export type ProjectFeatureTag = 'Architecture' | 'Automation' | 'Interface' | 'Data';
 
 export interface GalleryImage {
-  seed: string;
+  src: string;
+  alt: string;
   caption: string;
   tag: ProjectFeatureTag;
 }
@@ -13,7 +14,6 @@ export interface Project {
   category: string;
   description: string;
   tags: string[];
-  seed: string;
   github: string;
   live?: string;
   overview: string[];
@@ -30,25 +30,44 @@ export const projects: Project[] = [
     id: '01',
     title: 'Nifty Option Trading System',
     category: 'Algo Trading',
-    description: 'Autonomous Nifty 50 derivative trading system with real-time options analysis and position management.',
+    description: 'Autonomous Nifty 50 derivatives engine with live implied-volatility reconstruction and pre-trade risk enforcement.',
     tags: ['Python', 'Dhan API', 'Options'],
-    seed: 'nifty-terminal-charts',
     github: 'https://github.com/Pusparaj99op/NiftyOptionTradingSystem',
     overview: [
-      'Nifty Option Trading System is an autonomous derivatives engine built to read, price, and act on Nifty 50 options without a human in the loop. It was designed for the volatility of Indian index options, where spreads move in single-digit seconds and stale data is worse than no data.',
-      'The system streams live option-chain data through the Dhan API, reconstructs the implied volatility surface on every tick, and routes signals through a position manager that enforces hard risk limits before anything reaches the exchange.',
+      'Nifty Option Trading System is an autonomous derivatives engine built to read, price, and act on Nifty 50 options without a human in the loop. It was engineered for the intraday volatility of Indian index options, where spreads shift in single-digit seconds and stale telemetry is worse than no signal.',
+      'The system streams live option-chain data through the Dhan API, reconstructs the implied volatility surface on every tick, and routes orders through a deterministic position manager that enforces hard exposure caps before anything reaches the exchange.',
     ],
     highlights: [
       'Real-time option-chain ingestion with sub-second Greeks recalculation',
       'Position manager with hard stop-loss and exposure caps enforced pre-trade',
-      'Backtested across three years of Nifty 50 expiry cycles',
-      'Automatic square-off on expiry day volatility spikes',
+      'Backtested across three years of Nifty 50 weekly and monthly expiry cycles',
+      'Automatic square-off guardrails on expiry-day volatility spikes',
     ],
     gallery: [
-      { seed: 'nifty-terminal-charts', caption: 'Live option-chain terminal', tag: 'Interface' },
-      { seed: 'nifty-architecture-flow', caption: 'Signal-to-execution pipeline', tag: 'Architecture' },
-      { seed: 'nifty-risk-engine', caption: 'Pre-trade risk engine', tag: 'Automation' },
-      { seed: 'nifty-volatility-surface', caption: 'Implied volatility surface', tag: 'Data' },
+      {
+        src: '/covers/nifty-option-trading-system.webp',
+        alt: 'Nifty Option Trading System live option-chain interface diagram',
+        caption: 'Live option-chain terminal & Greeks telemetry',
+        tag: 'Interface',
+      },
+      {
+        src: '/images/projects/volatility-surface.jpg',
+        alt: 'Translucent optical glass sculpture of an undulating implied-volatility surface with luminous contour lines',
+        caption: 'Tick-level implied volatility surface reconstruction',
+        tag: 'Data',
+      },
+      {
+        src: '/images/projects/execution-pipeline.jpg',
+        alt: 'Frosted glass optical prisms aligned along a luminous blue light beam representing low-latency order routing',
+        caption: 'Deterministic signal-to-execution routing pipeline',
+        tag: 'Architecture',
+      },
+      {
+        src: '/images/projects/hedging-risk-matrix.jpg',
+        alt: 'Dark obsidian and clear optical glass blocks in balanced geometric equilibrium symbolizing risk caps',
+        caption: 'Pre-trade risk gate & exposure equilibrium',
+        tag: 'Automation',
+      },
     ],
     role: 'Solo developer & quant',
     year: '2024',
@@ -59,24 +78,38 @@ export const projects: Project[] = [
     id: '02',
     title: 'Binance Ethereum Option Algo',
     category: 'FinTech',
-    description: 'Binance ETH options algorithm with dynamic hedging strategies and real-time Greeks calculation.',
+    description: 'Dynamic ETH options hedging engine on Binance with continuous delta-neutral rebalancing and Greek-level P&L attribution.',
     tags: ['Python', 'Binance API', 'Crypto'],
-    seed: 'ethereum-dark-dashboard',
     github: 'https://github.com/Pusparaj99op/BinanceEthereumOptionAlgo',
     overview: [
-      'A dynamic hedging algorithm for ETH options on Binance, built to keep a delta-neutral book through crypto’s sharper, less forgiving swings than traditional equity derivatives.',
-      'The engine recalculates Greeks on every price update and rebalances the underlying hedge continuously, rather than on a fixed interval, to reduce slippage during fast moves.',
+      'A dynamic hedging algorithm for ETH options on Binance, built to hold a delta-neutral book through crypto markets that gap faster and carry heavier tails than traditional equity derivatives.',
+      'Instead of hedging on a rigid clock, the engine recomputes portfolio Greeks on every price tick and rebalances the underlying hedge continuously to limit slippage during fast directional moves.',
     ],
     highlights: [
-      'Continuous delta-neutral rebalancing instead of fixed-interval hedging',
-      'Custom Greeks engine tuned for crypto’s fatter volatility tails',
-      'Exchange-native order routing with retry and fallback logic',
-      'Position-level P&L attribution by Greek',
+      'Continuous delta-neutral rebalancing triggered by Greek drift thresholds',
+      'Custom Greeks engine calibrated for crypto volatility tails',
+      'Exchange-native order routing with automated retry and fallback logic',
+      'Position-level P&L attribution separated by Delta, Gamma, Vega, and Theta',
     ],
     gallery: [
-      { seed: 'ethereum-dark-dashboard', caption: 'Hedging dashboard', tag: 'Interface' },
-      { seed: 'ethereum-hedge-flow', caption: 'Delta-neutral rebalancing loop', tag: 'Automation' },
-      { seed: 'ethereum-order-routing', caption: 'Order routing architecture', tag: 'Architecture' },
+      {
+        src: '/covers/binance-ethereum-option-algo.webp',
+        alt: 'Binance Ethereum Option Algo hedging interface overview',
+        caption: 'ETH options hedging desk & Greek exposure view',
+        tag: 'Interface',
+      },
+      {
+        src: '/images/projects/hedging-risk-matrix.jpg',
+        alt: 'Balanced obsidian and clear glass blocks representing delta-neutral hedging equilibrium',
+        caption: 'Continuous delta-neutral rebalancing loop',
+        tag: 'Automation',
+      },
+      {
+        src: '/images/projects/execution-pipeline.jpg',
+        alt: 'Linear optical glass prisms connected by a fine sky-blue beam representing exchange order routing',
+        caption: 'Async order routing & retry architecture',
+        tag: 'Architecture',
+      },
     ],
     role: 'Solo developer & quant',
     year: '2024',
@@ -87,24 +120,38 @@ export const projects: Project[] = [
     id: '03',
     title: 'Tradeform',
     category: 'Full Stack',
-    description: 'MetaTrader 5 integrated AI-powered trading platform with backtesting and live execution modules.',
+    description: 'MetaTrader 5 integrated trading platform unifying historical backtesting and sub-100ms live execution on one code path.',
     tags: ['Python', 'MT5', 'AI'],
-    seed: 'tradeform-quant-desk',
     github: 'https://github.com/Pusparaj99op/Tradeform',
     overview: [
-      'Tradeform bridges MetaTrader 5 with a modern web dashboard, giving discretionary and systematic traders one place to backtest a strategy, then flip it live without rewriting a single line.',
-      'The platform exposes a shared strategy interface so a backtest and its live counterpart run the exact same code path, eliminating the usual gap between what was tested and what actually trades.',
+      'Tradeform bridges MetaTrader 5 with a modern web control plane, giving discretionary and systematic traders one workspace to backtest a strategy and promote it live without rewriting execution logic.',
+      'By enforcing a shared strategy contract across simulation and live routing, Tradeform eliminates the implementation drift that typically separates promising backtests from production fills.',
     ],
     highlights: [
-      'Shared strategy interface across backtest and live execution',
-      'MT5 bridge with sub-100ms order acknowledgement',
-      'Web dashboard for strategy configuration and monitoring',
-      'AI-assisted parameter tuning from historical performance',
+      'Shared strategy interface across historical backtesting and live execution',
+      'MetaTrader 5 execution bridge with sub-100ms order acknowledgement',
+      'Web control plane for live parameter inspection and kill-switch control',
+      'Assisted parameter sweep analysis grounded in out-of-sample walk-forward metrics',
     ],
     gallery: [
-      { seed: 'tradeform-quant-desk', caption: 'Strategy dashboard', tag: 'Interface' },
-      { seed: 'tradeform-backtest-engine', caption: 'Backtest engine output', tag: 'Data' },
-      { seed: 'tradeform-mt5-bridge', caption: 'MT5 execution bridge', tag: 'Architecture' },
+      {
+        src: '/covers/tradeform.webp',
+        alt: 'Tradeform strategy control plane and backtest interface',
+        caption: 'Unified strategy control plane',
+        tag: 'Interface',
+      },
+      {
+        src: '/images/projects/execution-pipeline.jpg',
+        alt: 'Optical glass prisms aligned along a luminous beam symbolizing the MetaTrader 5 execution bridge',
+        caption: 'Sub-100ms MT5 execution bridge',
+        tag: 'Architecture',
+      },
+      {
+        src: '/images/projects/volatility-surface.jpg',
+        alt: 'Undulating translucent glass contour surface visualizing parameter sensitivity data',
+        caption: 'Walk-forward parameter surface analysis',
+        tag: 'Data',
+      },
     ],
     role: 'Solo developer',
     year: '2024',
@@ -115,23 +162,32 @@ export const projects: Project[] = [
     id: '04',
     title: 'Black-Scholes on Bitcoin',
     category: 'Quant Finance',
-    description: 'Black-Scholes-Merton model applied to Bitcoin options pricing with implied volatility surface.',
+    description: 'Empirical study testing Black-Scholes-Merton pricing against live Bitcoin option chains to surface tail-risk mispricing.',
     tags: ['Python', 'BSM Model', 'Bitcoin'],
-    seed: 'bitcoin-volatility-surface',
     github: 'https://github.com/Pusparaj99op',
     overview: [
-      'An applied research project testing how far the classical Black-Scholes-Merton framework can be stretched to price Bitcoin options, where volatility clustering and fat tails break most of the model’s original assumptions.',
-      'The output is a full implied volatility surface, rebuilt from live option quotes, used to flag where the market is over- or under-pricing tail risk relative to the model.',
+      'An applied quantitative research project stress-testing how far the classical Black-Scholes-Merton framework stretches when pricing Bitcoin options, where volatility clustering and fat tails break log-normal assumptions.',
+      'The toolkit reconstructs the live implied volatility surface from market quotes and flags strikes where the market systematically over- or under-prices tail risk relative to theoretical fair value.',
     ],
     highlights: [
-      'Full IV surface reconstruction from live BTC option quotes',
-      'Skew and smile analysis versus traditional equity index options',
-      'Model-versus-market mispricing flagged in real time',
-      'Written up as a standalone research notebook',
+      'Full implied-volatility surface reconstruction from live BTC option chains',
+      'Skew and smile comparison against equity index derivatives',
+      'Real-time divergence flags between theoretical BSM and quoted market IV',
+      'Reproducible research notebook with clean numerical solvers',
     ],
     gallery: [
-      { seed: 'bitcoin-volatility-surface', caption: 'Implied volatility surface', tag: 'Data' },
-      { seed: 'bitcoin-skew-analysis', caption: 'Volatility skew analysis', tag: 'Data' },
+      {
+        src: '/images/projects/volatility-surface.jpg',
+        alt: '3D translucent optical glass implied-volatility surface with luminous blue contour lines',
+        caption: 'Reconstructed Bitcoin implied volatility surface',
+        tag: 'Data',
+      },
+      {
+        src: '/covers/black-scholes-on-bitcoin.webp',
+        alt: 'Black-Scholes on Bitcoin skew and smile analytical graphic',
+        caption: 'Volatility skew & tail-risk divergence analysis',
+        tag: 'Data',
+      },
     ],
     role: 'Independent research',
     year: '2023',
@@ -142,24 +198,38 @@ export const projects: Project[] = [
     id: '05',
     title: 'CRYPTO',
     category: 'Algo Trading',
-    description: 'Multi-exchange crypto algorithmic trading system with portfolio rebalancing and risk management.',
+    description: 'Multi-exchange algorithmic execution engine with smart order splitting, cross-venue rebalancing, and an independent kill switch.',
     tags: ['Python', 'Crypto', 'Risk'],
-    seed: 'crypto-exchange-grid',
     github: 'https://github.com/Pusparaj99op/CRYPTO',
     overview: [
-      'A multi-exchange trading system that treats liquidity as a portfolio problem, splitting orders across venues to reduce slippage and rebalancing exposure as prices diverge between them.',
-      'Risk management runs as its own independent process, able to flatten every position across every exchange within seconds if a correlation break or exchange outage is detected.',
+      'A multi-exchange trading architecture that treats fragmented liquidity as a single portfolio problem — splitting orders across venues to cut slippage while rebalancing exposure as spreads diverge.',
+      'Risk enforcement runs as an isolated supervisor process capable of flattening every position across all connected exchanges within seconds if a correlation break or venue outage occurs.',
     ],
     highlights: [
-      'Order splitting across multiple exchanges to minimise slippage',
-      'Independent risk process with cross-exchange kill switch',
-      'Automatic rebalancing on cross-venue price divergence',
-      'Unified position ledger across five connected exchanges',
+      'Smart order splitting across venues to minimize market impact',
+      'Independent risk supervisor with cross-exchange emergency kill switch',
+      'Automated portfolio rebalancing on cross-venue price divergence',
+      'Unified PostgreSQL position ledger across five connected exchanges',
     ],
     gallery: [
-      { seed: 'crypto-exchange-grid', caption: 'Multi-exchange order grid', tag: 'Interface' },
-      { seed: 'crypto-risk-killswitch', caption: 'Cross-exchange kill switch', tag: 'Automation' },
-      { seed: 'crypto-portfolio-ledger', caption: 'Unified position ledger', tag: 'Architecture' },
+      {
+        src: '/covers/crypto.webp',
+        alt: 'CRYPTO multi-exchange execution and ledger interface overview',
+        caption: 'Multi-exchange order routing grid',
+        tag: 'Interface',
+      },
+      {
+        src: '/images/projects/hedging-risk-matrix.jpg',
+        alt: 'Balanced obsidian and optical glass cubes symbolizing isolated cross-exchange risk management',
+        caption: 'Isolated risk supervisor & kill-switch state',
+        tag: 'Automation',
+      },
+      {
+        src: '/images/projects/execution-pipeline.jpg',
+        alt: 'Aligned translucent prisms connected by a blue light filament symbolizing unified order ledger flow',
+        caption: 'Unified five-exchange position ledger',
+        tag: 'Architecture',
+      },
     ],
     role: 'Solo developer',
     year: '2023',
@@ -170,23 +240,32 @@ export const projects: Project[] = [
     id: '06',
     title: 'Open Terminal',
     category: 'Full Stack',
-    description: 'Web-based terminal emulator with real-time canvas rendering, command history, and custom shell.',
+    description: 'Browser-native terminal emulator rendered on HTML5 Canvas with custom shell parsing, command history, and GSAP chrome.',
     tags: ['JavaScript', 'Canvas', 'GSAP'],
-    seed: 'open-terminal-shell',
     github: 'https://github.com/Pusparaj99op',
     overview: [
-      'Open Terminal is a browser-based terminal emulator rendered entirely on canvas, built to feel indistinguishable from a native shell down to cursor blink timing and scrollback behaviour.',
-      'A custom shell layer parses and executes a working command set client-side, with GSAP driving the cursor, scroll, and window-chrome animation so the whole thing feels physically responsive rather than simulated.',
+      'Open Terminal is a browser-based terminal emulator rendered directly on HTML5 Canvas, tuned to match native shell ergonomics down to cursor cadence, selection, and smooth scrollback.',
+      'A lightweight client-side shell parser executes piped commands and history traversal with zero server dependency, paired with GSAP-choreographed window transitions for crisp physical feedback.',
     ],
     highlights: [
-      'Canvas-rendered terminal with native-feeling cursor and scrollback',
-      'Custom shell parser supporting piping and command history',
-      'GSAP-driven window chrome and cursor animation',
-      'Zero backend dependency, runs fully client-side',
+      'Canvas-rendered terminal with native-feeling cursor cadence and scrollback',
+      'Custom client-side shell parser supporting piping and command history',
+      'GSAP-driven window chrome and responsive input feedback',
+      'Zero backend dependency — runs cleanly in any modern browser',
     ],
     gallery: [
-      { seed: 'open-terminal-shell', caption: 'Canvas-rendered shell', tag: 'Interface' },
-      { seed: 'open-terminal-render-loop', caption: 'Canvas render loop', tag: 'Architecture' },
+      {
+        src: '/covers/open-terminal.webp',
+        alt: 'Open Terminal canvas-rendered browser shell graphic',
+        caption: 'Canvas-rendered interactive shell',
+        tag: 'Interface',
+      },
+      {
+        src: '/images/ventures/global-horizon.jpg',
+        alt: 'Minimalist twilight glass architecture reflected in calm water representing clean systems craftsmanship',
+        caption: 'Zero-dependency client-side render loop',
+        tag: 'Architecture',
+      },
     ],
     role: 'Solo developer',
     year: '2023',
@@ -204,5 +283,5 @@ export function getRelatedProjects(slug: string, count = 3): Project[] {
 }
 
 export function getProjectCover(project: Pick<Project, 'slug'>): string {
-  return `/covers/${project.slug}.svg`;
+  return `/covers/${project.slug}.webp`;
 }

@@ -9,6 +9,7 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import SmoothScrollProvider from '@/components/ui/SmoothScrollProvider';
+import { SkyProvider } from '@/components/air/SkyContext';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -97,7 +98,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SmoothScrollProvider>
-          {children}
+          <SkyProvider>
+            {children}
+          </SkyProvider>
         </SmoothScrollProvider>
       </body>
     </html>
