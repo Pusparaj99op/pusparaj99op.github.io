@@ -3,7 +3,7 @@
 
 import { Badge } from "@/components/tree/ui/badge";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
@@ -31,6 +31,7 @@ interface Props {
   description: string;
   dates: string;
   tags: readonly string[];
+  isPrivate?: boolean;
   link?: string;
   image?: string;
   video?: string;
@@ -48,12 +49,14 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
+  isPrivate,
   image,
   video,
   links,
   className,
 }: Props) {
+  const isExternalHref = Boolean(href && href.startsWith("http"));
+
   return (
     <div
       className={cn(
@@ -64,8 +67,8 @@ export function ProjectCard({
       <div className="relative shrink-0">
         <Link
           href={href || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={isExternalHref ? "_blank" : undefined}
+          rel={isExternalHref ? "noopener noreferrer" : undefined}
           className="block"
         >
           {video ? (
@@ -83,9 +86,18 @@ export function ProjectCard({
             <div className="w-full h-48 bg-muted" />
           )}
         </Link>
-        {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
+        {(isPrivate || (links && links.length > 0)) && (
+          <div className="absolute top-2 right-2 flex flex-wrap justify-end gap-1.5">
+            {isPrivate && (
+              <Badge
+                className="flex items-center gap-1 text-[11px] bg-black/85 text-white border border-white/20"
+                variant="default"
+              >
+                <Lock className="size-2.5" aria-hidden="true" />
+                Private Repo
+              </Badge>
+            )}
+            {links?.map((link, idx) => (
               <Link
                 href={link.href}
                 key={idx}
@@ -113,8 +125,8 @@ export function ProjectCard({
           </div>
           <Link
             href={href || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isExternalHref ? "_blank" : undefined}
+            rel={isExternalHref ? "noopener noreferrer" : undefined}
             className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
             aria-label={`Open ${title}`}
           >

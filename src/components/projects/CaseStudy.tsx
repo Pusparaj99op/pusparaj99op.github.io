@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Globe, Lock } from 'lucide-react';
 import { getProjectCover, type Project, type ProjectFeatureTag } from '@/data/projects';
 import { AirPageShell } from '@/components/air/SkyContext';
 
@@ -93,15 +93,53 @@ export default function CaseStudy({ project, related }: { project: Project; rela
           All Selected Work
         </Link>
 
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="air-btn-secondary"
-          style={{ minHeight: 40, padding: '0 16px', fontSize: 14 }}
-        >
-          View on GitHub <ArrowUpRight size={15} />
-        </a>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="air-btn-primary"
+              style={{ minHeight: 40, padding: '0 16px', fontSize: 14 }}
+            >
+              <Globe size={15} aria-hidden="true" /> Visit Live App <ArrowUpRight size={15} />
+            </a>
+          )}
+          {project.visibility === 'private' ? (
+            <span
+              className="air-mono"
+              title={project.repoName ? `Private repository: ${project.repoName}` : 'Private repository'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                minHeight: 40,
+                padding: '0 16px',
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 500,
+                color: 'rgba(255, 255, 255, 0.92)',
+                background: 'rgba(7, 20, 42, 0.56)',
+                border: '1px solid rgba(255, 255, 255, 0.24)',
+              }}
+            >
+              <Lock size={14} aria-hidden="true" />
+              Private Repository
+            </span>
+          ) : (
+            project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="air-btn-secondary"
+                style={{ minHeight: 40, padding: '0 16px', fontSize: 14 }}
+              >
+                View on GitHub <ArrowUpRight size={15} />
+              </a>
+            )
+          )}
+        </div>
       </div>
 
       {/* Hero */}
@@ -183,6 +221,10 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             { label: 'Role', value: project.role },
             { label: 'Year', value: project.year },
             { label: 'Category', value: project.category },
+            {
+              label: 'Repository',
+              value: project.visibility === 'private' ? 'Private (Walkthrough on request)' : 'Public on GitHub',
+            },
             { label: 'Core Stack', value: project.stack.slice(0, 3).join(', ') },
           ].map(item => (
             <div key={item.label}>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Mail, ArrowUpRight } from 'lucide-react';
 import { Icons } from '@/components/tree/icons';
 import { projects } from '@/data/projects';
+import { SOCIAL_LINKS } from '@/data/social';
 import type { SkyMode } from './types';
 import AirHorizonTransition from './AirHorizonTransition';
 
@@ -104,7 +105,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://zorvainsteet-com.vercel.app/"
+                    href={SOCIAL_LINKS.zorvainStreet}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -143,7 +144,12 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 </li>
                 <li>
                   <Link href="/tree/" prefetch={false} style={{ color: '#f3ede2', fontSize: 14.5, textDecoration: 'none', fontWeight: 500 }}>
-                    Recruiter Resume (/tree)
+                    Resumes — All Tracks (/tree)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tree/quant/" prefetch={false} style={{ color: '#dfd3c3', fontSize: 14, textDecoration: 'none', fontWeight: 400 }}>
+                    Quant &amp; AI/ML Resumes
                   </Link>
                 </li>
                 <li>
@@ -162,7 +168,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <li>
                   <a
-                    href="https://github.com/Pusparaj99op"
+                    href={SOCIAL_LINKS.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: '#f3ede2', fontSize: 14.5, textDecoration: 'none', fontWeight: 500 }}
@@ -172,7 +178,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://www.linkedin.com/in/pranaygajbhiye/"
+                    href={SOCIAL_LINKS.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: '#f3ede2', fontSize: 14.5, textDecoration: 'none', fontWeight: 500 }}
@@ -182,7 +188,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 </li>
                 <li>
                   <a
-                    href="https://x.com/pranaygajbhiye"
+                    href={SOCIAL_LINKS.x}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: '#f3ede2', fontSize: 14.5, textDecoration: 'none', fontWeight: 500 }}
@@ -192,7 +198,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 </li>
                 <li>
                   <a
-                    href="mailto:pranaygajbhiyeofficial@gmail.com"
+                    href={SOCIAL_LINKS.email}
                     style={{ color: '#f3ede2', fontSize: 14.5, textDecoration: 'none', fontWeight: 500 }}
                   >
                     Email
@@ -224,7 +230,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <a
-                href="https://github.com/Pusparaj99op"
+                href={SOCIAL_LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -233,7 +239,7 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 <Icons.github className="h-[18px] w-[18px]" />
               </a>
               <a
-                href="https://www.linkedin.com/in/pranaygajbhiye/"
+                href={SOCIAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -242,7 +248,16 @@ export default function AirFooter({ skyMode }: AirFooterProps) {
                 <Icons.linkedin className="h-[18px] w-[18px]" />
               </a>
               <a
-                href="mailto:pranaygajbhiyeofficial@gmail.com"
+                href={SOCIAL_LINKS.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                style={{ color: '#f3ede2', display: 'inline-flex', padding: 10 }}
+              >
+                <Icons.x className="h-[18px] w-[18px]" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.email}
                 aria-label="Email"
                 style={{ color: '#f3ede2', display: 'inline-flex', padding: 10 }}
               >

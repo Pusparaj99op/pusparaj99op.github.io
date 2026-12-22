@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071324"/>
+      <stop offset="56%" stop-color="#12304f"/>
+      <stop offset="69%" stop-color="#1f4c6e"/>
+      <stop offset="72%" stop-color="#081629"/>
+      <stop offset="100%" stop-color="#030914"/>
+    </linearGradient>
+    <radialGradient id="goldTeal" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.26"/>
+      <stop offset="48%" stop-color="#2dd4bf" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#goldTeal)"/>
+  <line x1="0" y1="516" x2="1280" y2="516" stroke="#5eead4" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Concentric Optical Glass Rings -->
+  <ellipse cx="640" cy="340" rx="260" ry="96" fill="none" stroke="url(#ring)" stroke-width="14"/>
+  <ellipse cx="640" cy="340" rx="185" ry="68" fill="none" stroke="url(#ring)" stroke-width="10" opacity="0.85"/>
+  <ellipse cx="640" cy="340" rx="112" ry="40" fill="none" stroke="#fef9c3" stroke-opacity="0.75" stroke-width="6"/>
+  <circle cx="640" cy="340" r="24" fill="#fef3c7" fill-opacity="0.82"/>
+  <line x1="640" y1="364" x2="640" y2="620" stroke="#fef08a" stroke-opacity="0.26" stroke-width="3"/>
+  <!-- Water Reflection -->
+  <ellipse cx="640" cy="575" rx="220" ry="28" fill="#2dd4bf" fill-opacity="0.16"/>
+</svg>

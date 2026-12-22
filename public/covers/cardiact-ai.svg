@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081124"/>
+      <stop offset="56%" stop-color="#192547"/>
+      <stop offset="69%" stop-color="#33284d"/>
+      <stop offset="72%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </linearGradient>
+    <radialGradient id="pulseGlow" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.3"/>
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#040812" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ecg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+      <stop offset="52%" stop-color="#fda4af" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#7dd3fc" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#pulseGlow)"/>
+  <line x1="0" y1="516" x2="1280" y2="516" stroke="#fda4af" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Acoustic Crystal Ripples -->
+  <circle cx="640" cy="340" r="190" fill="none" stroke="#bae6fd" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="640" cy="340" r="132" fill="none" stroke="#fda4af" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="640" cy="340" r="76" fill="#fda4af" fill-opacity="0.08" stroke="#fecdd3" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Cardiac & Voice Biomarker Pulse -->
+  <path d="M 150 340 L 420 340 L 470 340 L 510 278 L 550 398 L 605 182 L 658 456 L 705 292 L 748 340 L 1130 340" fill="none" stroke="url(#ecg)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 150 340 L 420 340 L 470 340 L 510 278 L 550 398 L 605 182 L 658 456 L 705 292 L 748 340 L 1130 340" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Reflection -->
+  <ellipse cx="640" cy="568" rx="280" ry="22" fill="#fb7185" fill-opacity="0.15"/>
+</svg>

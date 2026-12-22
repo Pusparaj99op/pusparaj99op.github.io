@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d24"/>
+      <stop offset="56%" stop-color="#192354"/>
+      <stop offset="69%" stop-color="#2c336e"/>
+      <stop offset="72%" stop-color="#0a1026"/>
+      <stop offset="100%" stop-color="#040714"/>
+    </linearGradient>
+    <radialGradient id="violetGlow" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#040714" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#a78bfa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#violetGlow)"/>
+  <line x1="0" y1="514" x2="1280" y2="514" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1"/>
+  <!-- Sequential Optical Video Frames -->
+  <g fill="#e0e7ff" fill-opacity="0.06" stroke="#c7d2fe" stroke-opacity="0.34" stroke-width="1.4">
+    <rect x="260" y="210" width="140" height="230" rx="14"/>
+    <rect x="440" y="185" width="160" height="270" rx="14"/>
+    <rect x="640" y="170" width="175" height="295" rx="14" fill-opacity="0.1" stroke-opacity="0.6"/>
+    <rect x="855" y="195" width="150" height="250" rx="14"/>
+  </g>
+  <!-- Retention Curve Light Ribbon -->
+  <path d="M 140 390 C 310 180, 490 215, 650 300 C 810 385, 960 220, 1140 275" fill="none" stroke="url(#ribbon)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 140 390 C 310 180, 490 215, 650 300 C 810 385, 960 220, 1140 275" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+  <!-- Reflection -->
+  <ellipse cx="640" cy="566" rx="340" ry="22" fill="#818cf8" fill-opacity="0.16"/>
+</svg>

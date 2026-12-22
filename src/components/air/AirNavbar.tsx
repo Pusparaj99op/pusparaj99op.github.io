@@ -8,6 +8,7 @@ import GlassSurface from './GlassSurface';
 import StaggeredMenu from './StaggeredMenu';
 import StarBorder from './StarBorder';
 import { useSky } from './SkyContext';
+import { SOCIAL_LINKS } from '@/data/social';
 import type { SkyMode } from './types';
 
 const NAV_LINKS = [
@@ -26,7 +27,9 @@ const STAGGERED_MENU_ITEMS = [
 ];
 
 const STAGGERED_SOCIAL_ITEMS = [
-  { label: 'GitHub', link: 'https://github.com/Pusparaj99op' },
+  { label: 'GitHub', link: SOCIAL_LINKS.github },
+  { label: 'X (Twitter)', link: SOCIAL_LINKS.x },
+  { label: 'LinkedIn', link: SOCIAL_LINKS.linkedin },
 ];
 
 const MENU_THEME_BY_SKY: Record<

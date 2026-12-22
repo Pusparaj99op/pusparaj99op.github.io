@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/tree/ui/accordion";
-import { DATA } from "@/data/tree-resume";
+import { DATA, type ResumeWorkItem } from "@/data/tree-resume";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -30,10 +30,18 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export default function WorkSection() {
+export default function WorkSection({
+  items = DATA.work,
+}: {
+  items?: ResumeWorkItem[];
+}) {
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
-      {DATA.work.map((work) => (
+    <Accordion
+      type="multiple"
+      defaultValue={items.map((item) => item.company)}
+      className="w-full grid gap-6"
+    >
+      {items.map((work) => (
         <AccordionItem
           key={work.company}
           value={work.company}
@@ -84,4 +92,3 @@ export default function WorkSection() {
     </Accordion>
   );
 }
-

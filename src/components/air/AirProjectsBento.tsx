@@ -1,23 +1,51 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Globe, Lock } from 'lucide-react';
 import { Icons } from '@/components/tree/icons';
-import { projects, getProjectCover } from '@/data/projects';
+import { projects, getProjectCover, type Project } from '@/data/projects';
+import { SOCIAL_LINKS } from '@/data/social';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+type FilterKey = 'All' | 'Quant & Trading' | 'Full Stack' | 'AI & CV' | 'FinTech';
+
+const CATEGORY_FILTERS: FilterKey[] = [
+  'All',
+  'Quant & Trading',
+  'Full Stack',
+  'AI & CV',
+  'FinTech',
+];
+
+function matchesFilter(project: Project, filter: FilterKey): boolean {
+  if (filter === 'All') return true;
+  if (filter === 'Quant & Trading') {
+    return project.category === 'Algo Trading' || project.category === 'Quant Finance';
+  }
+  return project.category === filter;
+}
+
 export default function AirProjectsBento() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('All');
+  const [activeSlug, setActiveSlug] = useState(projects[0].slug);
   const sectionRef = useRef<HTMLElement>(null);
   const previewCardRef = useRef<HTMLDivElement>(null);
 
-  const activeProject = projects[activeIndex] ?? projects[0];
+  const visibleProjects = useMemo(
+    () => projects.filter((p) => matchesFilter(p, activeFilter)),
+    [activeFilter],
+  );
+
+  const activeProject = useMemo(
+    () => visibleProjects.find((p) => p.slug === activeSlug) ?? visibleProjects[0] ?? projects[0],
+    [visibleProjects, activeSlug],
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -38,7 +66,7 @@ export default function AirProjectsBento() {
               y: 0,
               autoAlpha: 1,
               duration: 0.65,
-              stagger: 0.06,
+              stagger: 0.05,
               ease: 'power3.out',
               clearProps: 'transform,opacity,visibility',
             }),
@@ -61,7 +89,7 @@ export default function AirProjectsBento() {
       { opacity: 0.45, y: 8 },
       { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform' },
     );
-  }, [activeIndex]);
+  }, [activeProject.slug]);
 
   return (
     <section
@@ -73,58 +101,106 @@ export default function AirProjectsBento() {
       }}
     >
       <div className="air-container">
-        {/* Section Heading */}
-        <div style={{ maxWidth: 680, marginBottom: 48 }}>
-          <div
-            className="air-mono"
-            style={{
-              fontSize: 12,
-              fontWeight: 500,
-              color: '#7cc4fa',
-              marginBottom: 12,
-            }}
-          >
-            01–06 · Selected Systems
+        {/* Section Heading + Category Filters */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: 24,
+            marginBottom: 44,
+          }}
+        >
+          <div style={{ maxWidth: 660 }}>
+            <div
+              className="air-mono"
+              style={{
+                fontSize: 12,
+                fontWeight: 500,
+                color: '#7cc4fa',
+                marginBottom: 12,
+              }}
+            >
+              01–{String(projects.length).padStart(2, '0')} · Selected Systems (Public &amp; Private)
+            </div>
+            <h2
+              className="air-tnt"
+              style={{
+                fontSize: 'clamp(2.2rem, 4.6vw, 3.4rem)',
+                color: '#ffffff',
+                margin: '0 0 14px',
+              }}
+            >
+              Selected work engineered{' '}
+              <span className="air-cursive" style={{ fontSize: '1.14em' }}>
+                at scale
+              </span>
+            </h2>
+            <p className="air-body" style={{ fontSize: 16.5, color: 'var(--air-text-dim)', margin: 0 }}>
+              Hover or focus any system to preview its architecture, or open the full technical case
+              study. Commercial and proprietary systems are marked as private repositories.
+            </p>
           </div>
-          <h2
-            className="air-tnt"
-            style={{
-              fontSize: 'clamp(2.2rem, 4.6vw, 3.4rem)',
-              color: '#ffffff',
-              margin: '0 0 14px',
-            }}
+
+          <div
+            role="group"
+            aria-label="Filter selected work by domain"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
           >
-            Selected work engineered{' '}
-            <span className="air-cursive" style={{ fontSize: '1.14em' }}>
-              at scale
-            </span>
-          </h2>
-          <p className="air-body" style={{ fontSize: 16.5, color: 'var(--air-text-dim)', margin: 0 }}>
-            Hover or focus any system to preview its architecture, or open the full technical case
-            study.
-          </p>
+            {CATEGORY_FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setActiveFilter(filter);
+                    const nextList = projects.filter((p) => matchesFilter(p, filter));
+                    if (nextList[0]) setActiveSlug(nextList[0].slug);
+                  }}
+                  style={{
+                    minHeight: 38,
+                    padding: '6px 14px',
+                    borderRadius: 999,
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    border: `1px solid ${isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.24)'}`,
+                    background: isSelected ? '#ffffff' : 'rgba(7, 20, 42, 0.52)',
+                    color: isSelected ? '#14161a' : '#ffffff',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 2-Column Editorial Index + Sticky Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Numbered 01-06 Index List */}
+          {/* Left Column: Numbered Index List */}
           <div className="lg:col-span-6 flex flex-col" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.14)' }}>
-            {projects.map((project, idx) => {
-              const isActive = idx === activeIndex;
+            {visibleProjects.map((project) => {
+              const isActive = project.slug === activeProject.slug;
+              const isPrivate = project.visibility === 'private';
               return (
                 <Link
                   key={project.slug}
                   href={`/projects/${project.slug}/`}
                   prefetch={false}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
+                  onMouseEnter={() => setActiveSlug(project.slug)}
+                  onFocus={() => setActiveSlug(project.slug)}
                   className="work-index-row group"
                   style={{
                     position: 'relative',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 12,
-                    padding: '20px 16px',
+                    padding: '18px 16px',
                     textDecoration: 'none',
                     color: '#ffffff',
                     borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
@@ -163,7 +239,7 @@ export default function AirProjectsBento() {
                       <h3
                         className="air-tnt"
                         style={{
-                          fontSize: 'clamp(1.2rem, 1.9vw, 1.5rem)',
+                          fontSize: 'clamp(1.15rem, 1.8vw, 1.42rem)',
                           color: '#ffffff',
                           margin: 0,
                           whiteSpace: 'nowrap',
@@ -175,7 +251,27 @@ export default function AirProjectsBento() {
                       </h3>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                      {isPrivate && (
+                        <span
+                          className="air-mono"
+                          title="Private GitHub repository"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 4,
+                            fontSize: 10.5,
+                            padding: '2px 7px',
+                            borderRadius: 999,
+                            background: 'rgba(255, 255, 255, 0.08)',
+                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                            color: 'rgba(255, 255, 255, 0.84)',
+                          }}
+                        >
+                          <Lock size={10} aria-hidden="true" />
+                          Private
+                        </span>
+                      )}
                       <span
                         className="air-mono hidden sm:inline"
                         style={{
@@ -194,7 +290,7 @@ export default function AirProjectsBento() {
                     </div>
                   </div>
 
-                  {/* Mobile inline cover preview so small screens also see the hyper-realistic artwork */}
+                  {/* Mobile inline cover preview */}
                   <div className="lg:hidden" style={{ marginTop: 4 }}>
                     <div
                       style={{
@@ -220,9 +316,9 @@ export default function AirProjectsBento() {
               );
             })}
 
-            {/* Open-Source Archive Row */}
+            {/* GitHub Archive Row */}
             <a
-              href="https://github.com/Pusparaj99op"
+              href={`${SOCIAL_LINKS.github}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
               className="work-index-row group"
@@ -254,10 +350,10 @@ export default function AirProjectsBento() {
                 </span>
                 <div>
                   <div className="air-tnt" style={{ fontSize: '1.15rem', color: '#ffffff' }}>
-                    65+ Open-Source Repositories
+                    100+ Repositories (Public &amp; Private)
                   </div>
                   <div style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.72)' }}>
-                    Quant prototypes, options calculators, and web experiments on GitHub
+                    Public repos on GitHub · Private commercial &amp; quant repos available for walkthroughs
                   </div>
                 </div>
               </div>
@@ -312,16 +408,38 @@ export default function AirProjectsBento() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: 12,
+                    flexWrap: 'wrap',
+                    gap: 10,
                     marginBottom: 10,
                   }}
                 >
                   <span className="air-mono" style={{ fontSize: 12, color: '#7cc4fa', fontWeight: 600 }}>
                     {activeProject.id} · {activeProject.category} · {activeProject.year}
                   </span>
-                  <span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.72)' }}>
-                    {activeProject.role}
-                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {activeProject.visibility === 'private' && (
+                      <span
+                        className="air-mono"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 5,
+                          fontSize: 11,
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                          background: 'rgba(255, 255, 255, 0.1)',
+                          border: '1px solid rgba(255, 255, 255, 0.22)',
+                          color: '#ffffff',
+                        }}
+                      >
+                        <Lock size={11} aria-hidden="true" />
+                        Private Repo
+                      </span>
+                    )}
+                    <span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.72)' }}>
+                      {activeProject.role}
+                    </span>
+                  </div>
                 </div>
 
                 <h3 className="air-tnt" style={{ fontSize: '1.75rem', color: '#ffffff', margin: '0 0 8px' }}>
@@ -362,14 +480,27 @@ export default function AirProjectsBento() {
                     ))}
                   </div>
 
-                  <Link
-                    href={`/projects/${activeProject.slug}/`}
-                    prefetch={false}
-                    className="air-btn-primary"
-                    style={{ minHeight: 38, padding: '0 16px', fontSize: 13.5 }}
-                  >
-                    Read case study <ArrowUpRight size={14} />
-                  </Link>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {activeProject.live && (
+                      <a
+                        href={activeProject.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="air-btn-secondary"
+                        style={{ minHeight: 38, padding: '0 14px', fontSize: 13.5 }}
+                      >
+                        <Globe size={14} aria-hidden="true" /> Live
+                      </a>
+                    )}
+                    <Link
+                      href={`/projects/${activeProject.slug}/`}
+                      prefetch={false}
+                      className="air-btn-primary"
+                      style={{ minHeight: 38, padding: '0 16px', fontSize: 13.5 }}
+                    >
+                      Read case study <ArrowUpRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
