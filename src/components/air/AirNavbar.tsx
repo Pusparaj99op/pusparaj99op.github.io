@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import GlassSurface from './GlassSurface';
+import StaggeredMenu from './StaggeredMenu';
+import StarBorder from './StarBorder';
+import { useSky } from './SkyContext';
+import type { SkyMode } from './types';
 
 const NAV_LINKS = [
   { label: 'Work', href: '/#work' },
@@ -13,8 +17,62 @@ const NAV_LINKS = [
   { label: 'Resume', href: '/tree/' },
 ];
 
+const STAGGERED_MENU_ITEMS = [
+  { label: 'Work', ariaLabel: 'Go to selected work', link: '/#work' },
+  { label: 'Ventures', ariaLabel: 'Explore ventures', link: '/ventures/' },
+  { label: 'Stack', ariaLabel: 'View tech stack', link: '/#stack' },
+  { label: 'Resume', ariaLabel: 'View resume and credentials', link: '/tree/' },
+  { label: 'Contact', ariaLabel: 'Start a project', link: '/#contact' },
+];
+
+const STAGGERED_SOCIAL_ITEMS = [
+  { label: 'GitHub', link: 'https://github.com/Pusparaj99op' },
+];
+
+const MENU_THEME_BY_SKY: Record<
+  SkyMode,
+  {
+    colors: string[];
+    accentColor: string;
+    panelBackground: string;
+    panelColor: string;
+    panelBorder: string;
+  }
+> = {
+  sunrise: {
+    colors: ['#21345c', '#b67a84'],
+    accentColor: '#fbbf24',
+    panelBackground: 'linear-gradient(165deg, rgba(28, 34, 64, 0.96) 0%, rgba(74, 52, 82, 0.96) 100%)',
+    panelColor: '#fff7ed',
+    panelBorder: 'rgba(255, 226, 208, 0.22)',
+  },
+  day: {
+    colors: ['#0b5ec9', '#48a7f0'],
+    accentColor: '#7dd3fc',
+    panelBackground: 'linear-gradient(165deg, rgba(8, 52, 120, 0.96) 0%, rgba(16, 94, 178, 0.96) 100%)',
+    panelColor: '#ffffff',
+    panelBorder: 'rgba(214, 241, 255, 0.24)',
+  },
+  sunset: {
+    colors: ['#482e63', '#e08354'],
+    accentColor: '#fb923c',
+    panelBackground: 'linear-gradient(165deg, rgba(24, 18, 48, 0.96) 0%, rgba(76, 36, 68, 0.96) 100%)',
+    panelColor: '#fff7ed',
+    panelBorder: 'rgba(255, 196, 164, 0.22)',
+  },
+  night: {
+    colors: ['#050c1d', '#143a6d'],
+    accentColor: '#60a5fa',
+    panelBackground: 'linear-gradient(165deg, rgba(4, 12, 28, 0.97) 0%, rgba(12, 32, 68, 0.97) 100%)',
+    panelColor: '#f0f7ff',
+    panelBorder: 'rgba(148, 197, 255, 0.2)',
+  },
+};
+
 export default function AirNavbar() {
   const pathname = usePathname();
+  const { skyMode } = useSky();
+  const menuTheme = MENU_THEME_BY_SKY[skyMode];
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -123,7 +181,8 @@ export default function AirNavbar() {
                 type="button"
                 aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileOpen}
-                aria-controls="air-mobile-drawer"
+                aria-controls="staggered-menu-panel"
+                onMouseDown={(e) => e.stopPropagation()}
                 onClick={() => setMobileOpen((prev) => !prev)}
                 style={{
                   background: 'rgba(255, 255, 255, 0.1)',
@@ -182,72 +241,57 @@ export default function AirNavbar() {
               >
                 GitHub
               </a>
-              <Link
+              <StarBorder
+                as={Link}
                 href="/#contact"
-                onClick={(e) => handleNavClick(e, '/#contact')}
-                className="air-btn-primary"
-                style={{ minHeight: 38, padding: '0 16px', fontSize: 14 }}
+                onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, '/#contact')}
+                color={menuTheme.accentColor}
+                trailColor="#ffffff"
+                backgroundColor="#ffffff"
+                textColor="#14161a"
+                borderColor="rgba(255, 255, 255, 0.25)"
+                theme="dark"
+                radius={10}
+                thickness={1.5}
+                duration={3.5}
+                glow={0.75}
+                hover="lap"
+                sparkle
+                clickPulse
+                style={{
+                  minHeight: 38,
+                  padding: '0 16px',
+                  fontSize: 14,
+                  fontWeight: 600,
+                }}
               >
                 Start a project
-              </Link>
+              </StarBorder>
             </div>
           </div>
         </GlassSurface>
       </div>
 
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <nav
-          id="air-mobile-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="md:hidden"
-          style={{
-            marginTop: 8,
-            borderRadius: 16,
-            background: 'rgba(7, 20, 42, 0.97)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255, 255, 255, 0.18)',
-            padding: '18px 22px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12,
-            pointerEvents: 'auto',
-          }}
-        >
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              style={{
-                color: '#ffffff',
-                fontSize: 18,
-                fontWeight: 500,
-                textDecoration: 'none',
-                padding: '8px 0',
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <a
-            href="https://github.com/Pusparaj99op"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              color: 'rgba(255,255,255,0.84)',
-              fontSize: 16,
-              textDecoration: 'none',
-              padding: '8px 0',
-            }}
-          >
-            GitHub ↗
-          </a>
-        </nav>
-      )}
+      {/* StaggeredMenu Slide-out Drawer */}
+      <StaggeredMenu
+        position="left"
+        isFixed
+        hideHeader
+        isOpen={mobileOpen}
+        items={STAGGERED_MENU_ITEMS}
+        socialItems={STAGGERED_SOCIAL_ITEMS}
+        displaySocials
+        displayItemNumbering
+        colors={menuTheme.colors}
+        accentColor={menuTheme.accentColor}
+        panelBackground={menuTheme.panelBackground}
+        panelColor={menuTheme.panelColor}
+        panelBorder={menuTheme.panelBorder}
+        onMenuClose={() => setMobileOpen(false)}
+        onItemClick={(e: React.MouseEvent<HTMLAnchorElement>, item: { link: string }) =>
+          handleNavClick(e, item.link)
+        }
+      />
     </header>
   );
 }

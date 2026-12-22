@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useCallback, useContext, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import '@/app/(main)/air-home.css';
 import type { SkyMode } from './types';
 import AirSkyCanvas from './AirSkyCanvas';
@@ -10,6 +18,7 @@ import AirNavbar from './AirNavbar';
 import AirTimeSwitcher from './AirTimeSwitcher';
 import AirAnnouncementBar from './AirAnnouncementBar';
 import AirFooter from './AirFooter';
+import LiquidSkyTransition, { type SkyTransitionState } from './LiquidSkyTransition';
 
 const STORAGE_KEY = 'pranay-sky-mode';
 const SKY_EVENT = 'pranay-sky-change';
@@ -36,12 +45,16 @@ function subscribeSkyMode(callback: () => void): () => void {
 
 interface SkyContextValue {
   skyMode: SkyMode;
-  setSkyMode: (mode: SkyMode) => void;
+  setSkyMode: (mode: SkyMode, pointerY?: number) => void;
+  transition: SkyTransitionState | null;
+  clearTransition: (id: number) => void;
 }
 
 const SkyContext = createContext<SkyContextValue>({
   skyMode: 'night',
   setSkyMode: () => {},
+  transition: null,
+  clearTransition: () => {},
 });
 
 export function SkyProvider({ children }: { children: ReactNode }) {
@@ -50,8 +63,20 @@ export function SkyProvider({ children }: { children: ReactNode }) {
     readSkyMode,
     () => 'night',
   );
+  const [transition, setTransition] = useState<SkyTransitionState | null>(null);
+  const transitionIdRef = useRef(0);
 
-  const setSkyMode = useCallback((mode: SkyMode) => {
+  const setSkyMode = useCallback((mode: SkyMode, pointerY = 0.5) => {
+    const prev = readSkyMode();
+    if (prev !== mode) {
+      transitionIdRef.current += 1;
+      setTransition({
+        id: transitionIdRef.current,
+        from: prev,
+        to: mode,
+        pointerY,
+      });
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, mode);
     } catch {
@@ -60,8 +85,12 @@ export function SkyProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event(SKY_EVENT));
   }, []);
 
+  const clearTransition = useCallback((id: number) => {
+    setTransition((curr) => (curr && curr.id === id ? null : curr));
+  }, []);
+
   return (
-    <SkyContext.Provider value={{ skyMode, setSkyMode }}>
+    <SkyContext.Provider value={{ skyMode, setSkyMode, transition, clearTransition }}>
       {children}
     </SkyContext.Provider>
   );
@@ -77,7 +106,7 @@ interface AirPageShellProps {
 }
 
 export function AirPageShell({ children, showAnnouncement = false }: AirPageShellProps) {
-  const { skyMode, setSkyMode } = useSky();
+  const { skyMode, setSkyMode, transition, clearTransition } = useSky();
 
   return (
     <div className="air-home" data-sky={skyMode}>
@@ -85,6 +114,7 @@ export function AirPageShell({ children, showAnnouncement = false }: AirPageShel
         Skip to main content
       </a>
       <AirSkyCanvas skyMode={skyMode} />
+      <LiquidSkyTransition transition={transition} onComplete={clearTransition} />
       <AirOpticalLayer skyMode={skyMode} />
       <AirScrollProgress />
       <AirNavbar />

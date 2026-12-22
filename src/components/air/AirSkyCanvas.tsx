@@ -228,7 +228,7 @@ export default function AirSkyCanvas({ skyMode }: AirSkyCanvasProps) {
     const shootingStars: ShootingStar[] = [];
 
     const buildStars = () => {
-      const count = Math.min(280, Math.max(160, Math.floor((width * height) / 6800)));
+      const count = Math.min(85, Math.max(45, Math.floor((width * height) / 24000)));
       stars = Array.from({ length: count }, () => {
         const yNorm = Math.pow(Math.random(), 2.3);
         const y = yNorm * height * 0.85;
@@ -383,7 +383,7 @@ export default function AirSkyCanvas({ skyMode }: AirSkyCanvasProps) {
         }}
       />
 
-      {/* Document-anchored photorealistic stratosphere cosmos + live starfield */}
+      {/* Document-anchored live starfield */}
       <div
         ref={spaceWrapRef}
         aria-hidden="true"
@@ -400,24 +400,6 @@ export default function AirSkyCanvas({ skyMode }: AirSkyCanvasProps) {
           transition: 'opacity 0.9s ease',
         }}
       >
-        {/* Real high-altitude stratosphere astrophotography plate */}
-        <img
-          src="/images/photo/cosmos-stratosphere.webp"
-          alt=""
-          loading="eager"
-          decoding="async"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: 0.72,
-            mixBlendMode: 'screen',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, black 0%, black 52%, transparent 100%)',
-          }}
-        />
         <canvas
           ref={canvasRef}
           style={{

@@ -5,7 +5,7 @@ import type { SkyMode } from './types';
 
 interface AirTimeSwitcherProps {
   skyMode: SkyMode;
-  onChange: (mode: SkyMode) => void;
+  onChange: (mode: SkyMode, pointerY?: number) => void;
 }
 
 const MODES: { id: SkyMode; label: string; icon: typeof Sun }[] = [
@@ -61,7 +61,13 @@ export default function AirTimeSwitcher({ skyMode, onChange }: AirTimeSwitcherPr
             aria-label={`Switch sky to ${label}`}
             title={`Sky: ${label}`}
             tabIndex={active ? 0 : -1}
-            onClick={() => onChange(id)}
+            onClick={(e) => {
+              const pointerY =
+                typeof window !== 'undefined' && window.innerHeight > 0 && e.clientY > 0
+                  ? e.clientY / window.innerHeight
+                  : 0.5;
+              onChange(id, pointerY);
+            }}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             style={{
               width: 36,
